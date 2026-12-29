@@ -5,6 +5,7 @@
 #   controls: ["CC6.6"]
 #   gaps: ["GAP-05"]
 #   severity: high
+#   remediation: "Add a vpc_config with private subnets and a security group, remove 0.0.0.0/0 rules, and block public bucket access."
 package compliance.soc2.network_boundary
 
 import rego.v1

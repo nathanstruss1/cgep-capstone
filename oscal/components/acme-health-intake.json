@@ -16,7 +16,7 @@
         "control-implementations": [
           {
             "uuid": "2c3b706d-f65b-5661-9eda-e8b543a93866",
-            "source": "catalog.json",
+            "source": "https://raw.githubusercontent.com/nathanstruss1/cgep-capstone/main/oscal/catalogs/soc2-tsc-2017.json",
             "description": "SOC 2 Trust Services Criteria (2017), Security and Availability categories.",
             "implemented-requirements": [
               {
@@ -40,33 +40,33 @@
                     "value": "GAP-02"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_kms_key.data"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_kms_key.audit"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_s3_bucket_server_side_encryption_configuration.uploads"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_dynamodb_table.intake"
                   }
                 ],
                 "links": [
                   {
-                    "href": "../policies/soc2/s3_encryption.rego",
+                    "href": "../../policies/soc2/s3_encryption.rego",
                     "rel": "policy"
                   },
                   {
-                    "href": "../policies/soc2/dynamodb_encryption.rego",
+                    "href": "../../policies/soc2/dynamodb_encryption.rego",
                     "rel": "policy"
                   }
                 ]
@@ -87,14 +87,14 @@
                     "value": "GAP-07"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_iam_role_policy.lambda_inline"
                   }
                 ],
                 "links": [
                   {
-                    "href": "../policies/soc2/least_privilege.rego",
+                    "href": "../../policies/soc2/least_privilege.rego",
                     "rel": "policy"
                   }
                 ]
@@ -115,29 +115,29 @@
                     "value": "GAP-05"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_lambda_function.intake"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_security_group.lambda"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_vpc_endpoint.s3"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_vpc_endpoint.dynamodb"
                   }
                 ],
                 "links": [
                   {
-                    "href": "../policies/soc2/network_boundary.rego",
+                    "href": "../../policies/soc2/network_boundary.rego",
                     "rel": "policy"
                   }
                 ]
@@ -158,14 +158,14 @@
                     "value": "GAP-03"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_s3_bucket_policy.uploads"
                   }
                 ],
                 "links": [
                   {
-                    "href": "../policies/soc2/s3_tls_only.rego",
+                    "href": "../../policies/soc2/s3_tls_only.rego",
                     "rel": "policy"
                   }
                 ]
@@ -191,37 +191,37 @@
                     "value": "GAP-08"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_cloudtrail.main"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_flow_log.main"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_apigatewayv2_stage.default"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_cloudwatch_metric_alarm.trail"
                   }
                 ],
                 "links": [
                   {
-                    "href": "../policies/soc2/workload_monitoring.rego",
+                    "href": "../../policies/soc2/workload_monitoring.rego",
                     "rel": "policy"
                   },
                   {
-                    "href": "../policies/soc2/api_monitoring.rego",
+                    "href": "../../policies/soc2/api_monitoring.rego",
                     "rel": "policy"
                   },
                   {
-                    "href": "../policies/soc2/audit_evidence.rego",
+                    "href": "../../policies/soc2/audit_evidence.rego",
                     "rel": "policy"
                   }
                 ]
@@ -242,19 +242,19 @@
                     "value": "GAP-04"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_s3_bucket_versioning.uploads"
                   },
                   {
-                    "name": "implemented-by",
+                    "name": "terraform-resource",
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": "aws_dynamodb_table.intake"
                   }
                 ],
                 "links": [
                   {
-                    "href": "../policies/soc2/data_recovery.rego",
+                    "href": "../../policies/soc2/data_recovery.rego",
                     "rel": "policy"
                   }
                 ]
@@ -271,7 +271,7 @@
         "control-implementations": [
           {
             "uuid": "a5d46787-82f8-56a4-ae4d-c8568cfdcbde",
-            "source": "catalog.json",
+            "source": "https://raw.githubusercontent.com/nathanstruss1/cgep-capstone/main/oscal/catalogs/soc2-tsc-2017.json",
             "description": "SOC 2 Trust Services Criteria (2017), Security and Availability categories.",
             "implemented-requirements": [
               {
@@ -292,7 +292,7 @@
                 ],
                 "links": [
                   {
-                    "href": "../policies/soc2/plan_integrity.rego",
+                    "href": "../../policies/soc2/plan_integrity.rego",
                     "rel": "policy"
                   }
                 ]

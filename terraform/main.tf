@@ -168,8 +168,8 @@ resource "aws_iam_role" "lambda" {
   })
 }
 
-# Covers log writes plus the network interfaces a VPC function needs.
-resource "aws_iam_role_policy_attachment" "lambda_vpc" {
+# GAP-05: the VPC variant of the starter's policy. Covers log writes plus the network interfaces a VPC function needs.
+resource "aws_iam_role_policy_attachment" "lambda_basic" {
   role       = aws_iam_role.lambda.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
 }
@@ -268,7 +268,7 @@ resource "aws_lambda_function" "intake" {
   depends_on = [
     aws_cloudwatch_log_group.lambda,
     aws_iam_role_policy.lambda_inline,
-    aws_iam_role_policy_attachment.lambda_vpc,
+    aws_iam_role_policy_attachment.lambda_basic,
   ]
 }
 

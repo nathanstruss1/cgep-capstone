@@ -5,6 +5,7 @@
 #   controls: ["CC7.2"]
 #   gaps: ["GAP-06"]
 #   severity: medium
+#   remediation: "Set reserved_concurrent_executions, dead_letter_config and tracing_config mode Active. Keep logs for 365 days or more."
 package compliance.soc2.workload_monitoring
 
 import rego.v1

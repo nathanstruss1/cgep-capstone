@@ -8,6 +8,7 @@
 #   controls: ["CC7.2"]
 #   gaps: []
 #   severity: high
+#   remediation: "Restore the multi-region, validated, encrypted trail and the Object Lock retention rule on the evidence bucket."
 package compliance.soc2.audit_evidence
 
 import rego.v1

@@ -1,24 +1,55 @@
 # Write-up: governing the Acme Health intake API
 
-## 1. The situation
+## Primary framework
 
-Acme Health is a 50-person telehealth company. Patients send intake forms to one API endpoint. A Lambda function writes each form to DynamoDB and any attachment to S3. The system works, but an auditor would struggle with it: the company does not control the encryption keys, the function can delete the records it is meant to collect, and nothing records who read them.
+**The primary framework is SOC 2 Trust Services Criteria (2017).** HIPAA is the obvious choice for patient data, and Acme must comply with it either way. CMMC matters only if the federal pilot goes ahead. SOC 2 fits this project best for three reasons:
 
-I treated this as an inherited production system. The application code is unchanged. Where AWS lets a control sit beside a resource, it lives in its own `baseline_*.tf` file. Where AWS requires the setting inside the resource, as with a Lambda function's VPC settings, I edited the starter's block and tagged it with its gap number.
-
-## 2. Why SOC 2
-
-HIPAA is the obvious choice for patient data, and Acme must comply with it either way. I chose SOC 2 as the primary framework for three reasons:
-
-- **It answers the business need.** The brief says Acme wants a Type II attestation for enterprise customers.
+- **It answers the business need.** An enterprise customer is asking for a Type II report now.
 - **It fits the evidence model.** Type II asks whether controls worked over a period, not whether they existed on one day. A pipeline that leaves signed evidence at every release produces that record as a by-product.
 - **It covers availability.** Criterion A1.2 gives versioning and recovery a natural home.
 
 > **YOUR CALL:** replace this note with one or two sentences on why SOC 2 matters to you or your work.
 
-The cost is that SOC 2 criteria are broad. CC6.1 does not say "use a customer-managed key". I had to argue for each interpretation, and an auditor could ask for more. AICPA also publishes no OSCAL catalog, so I wrote a small one covering the eight criteria in scope, in my own words, with NIST SP 800-53 cross-references.
+The cost is that SOC 2 criteria are broad. CC6.1 does not say "use a customer-managed key", so I had to argue for each interpretation, and an auditor could ask for more. AICPA also publishes no OSCAL catalog. I wrote a small one covering the eight criteria in scope, in plain summaries, with NIST SP 800-53 cross-references. The OSCAL component cites that catalog.
 
-## 3. Design decisions
+## The system
+
+Acme Health is a 50-person telehealth company. Patients send intake forms to one API endpoint. A Lambda function writes each form to DynamoDB and any attachment to S3. The system works, but an auditor would struggle with it: the company does not control the encryption keys, the function can delete the records it is meant to collect, and nothing records who read them.
+
+I treated this as an inherited production system. The application code is unchanged. Where AWS lets a control sit beside a resource, it lives in its own `baseline_*.tf` file. Where AWS requires the setting inside the resource, as with a Lambda function's VPC settings, I edited the starter's block and tagged it with its gap number.
+
+## Control coverage
+
+| Gap | SOC 2 | Closed in Terraform | Enforced in policy |
+|---|---|---|---|
+| GAP-01 S3 encryption | CC6.1 | Yes | `s3_encryption` |
+| GAP-02 DynamoDB encryption | CC6.1 | Yes | `dynamodb_encryption` |
+| GAP-03 TLS only | CC6.7 | Yes | `s3_tls_only` |
+| GAP-04 Versioning | A1.2 | Yes | `data_recovery` |
+| GAP-05 VPC | CC6.6 | Yes | `network_boundary` |
+| GAP-06 Concurrency, failure queue, tracing | CC7.2 | Yes | `workload_monitoring` |
+| GAP-07 Broad role | CC6.3 | Yes | `least_privilege` |
+| GAP-08 Logging, throttling, WAF | CC7.2 | Logging and throttling only | `api_monitoring` |
+
+**Why both.** Terraform fixes a gap once. A policy stops it from returning when someone edits the code six months later. None of these gaps was hard enough to fix that policy alone made sense. The one part I could not fix, the firewall, is not enforced either, because a rule that always fails would only teach people to ignore the gate.
+
+Two more policies protect the system around the workload: `audit_evidence` (the trail and vault must exist) and `plan_integrity` (the gate must be able to read the plan).
+
+[COMPLIANCE.md](COMPLIANCE.md) has the full mapping, including before and after.
+
+## Design decisions
+
+### Region and account
+
+Everything runs in `us-east-1`, the starter's default. Nothing in the scenario requires data to stay in a particular place.
+
+The evidence vault shares an account with the workload. A separate account would be stronger, because someone who took over the workload account could not reach the evidence. For a 30-day project I accepted one account, with a separate key and an explicit deny on the pipeline roles. In production I would move the vault out.
+
+### Apply on merge, with no second approval
+
+A merge to `main` deploys without another person clicking a button. The CTO asked for no slowdown, and the gate has already checked the exact plan being applied. A second planning step would open a window in which the thing deployed is not the thing approved, so the pipeline applies the saved plan file.
+
+The trade-off is that a bad change the policies do not recognise will deploy. With real patients I would add a manual approval for changes to encryption, roles or the network.
 
 ### Two keys, not one
 
@@ -48,11 +79,7 @@ AWS's `ReadOnlyAccess` policy reads data as well as settings. Left alone, any pu
 
 GitHub changed its token format in July 2026 to include numeric repository ids. The trust policy matches the full new format exactly, with no wildcards, so a recreated repository with the same name cannot assume the role.
 
-### Apply the plan that was checked
-
-The pipeline checks a saved plan file and then applies that same file. Planning again at apply time would open a window in which the thing deployed is not the thing approved.
-
-## 4. Making the gate fail closed
+## Making the gate fail closed
 
 The hardest part was not writing the policies. It was making sure that a policy with nothing to look at does not pass.
 
@@ -66,7 +93,16 @@ The hardest part was not writing the policies. It was making sure that a policy 
 
 To prove this, `tests/gap_regression.py` puts each gap back into a copy of the Terraform and runs the real gate against a mock of AWS. It covers 14 variations across all eight gaps, including subtle ones such as a TLS rule narrowed to one action. It runs on every pull request.
 
-## 5. Evidence an auditor can check
+## How the pipeline produces evidence
+
+One run, end to end:
+
+1. A pull request opens. Static checks run, then Plan and Policy Check, using a read-only role.
+2. If a policy finds anything, the run fails and the merge is blocked.
+3. After the merge, Plan and Policy Check run again on `main`. Apply uses that same plan.
+4. Sign bundles the results and signs them. Upload stores them in the vault and confirms the lock.
+
+> **YOUR CALL:** replace this note with "The run to verify is", then the run link and evidence prefix from your merge.
 
 Each release produces a bundle containing the plan, policy results, unit test results, the policies themselves, the OSCAL files and details of the run. Three independent checks protect it:
 
@@ -78,7 +114,13 @@ Because the policies are in the bundle with the plan, an auditor can re-run the 
 
 One limit: keyless signing records the repository name and workflow in a public transparency log. That is fine for a public capstone, but a private company should decide it deliberately.
 
-## 6. What is still open
+## Trade-offs and what I would do with another sprint
+
+In order: authenticate the API, put a firewall in front of it, test a restore, and add a permissions boundary. The first two reduce the most risk to patients. The last two turn "partial" into something I could defend to an auditor.
+
+> **YOUR CALL:** change this order if you would prioritise differently, and add one thing you learned during your own deployment. Then delete this note.
+
+## What I did not get to
 
 These are real gaps, not wording.
 
@@ -96,9 +138,3 @@ These are real gaps, not wording.
 GAP-08 is therefore partly closed, and the OSCAL marks CC7.2 as partial. A1.2 is partial too, because a backup that has never been restored is only a promise.
 
 SOC 2 also covers matters no code can satisfy, such as risk assessment, vendor management, training and access reviews. This repository supports an attestation. It does not amount to one.
-
-## 7. What I would do next
-
-In order: authenticate the API, put a firewall in front of it, test a restore, and add a permissions boundary. The first two reduce the most risk to patients. The last two turn "partial" into something I could defend to an auditor.
-
-> **YOUR CALL:** change this order if you would prioritise differently, and add one thing you learned during your own deployment. Then delete this note.

@@ -6,6 +6,7 @@
 #   controls: ["CC7.2"]
 #   gaps: ["GAP-08"]
 #   severity: high
+#   remediation: "Add access_log_settings that point to a log group, and default_route_settings with rate and burst limits."
 package compliance.soc2.api_monitoring
 
 import rego.v1

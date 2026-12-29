@@ -6,6 +6,7 @@
 #   controls: ["CC6.1"]
 #   gaps: ["GAP-01"]
 #   severity: high
+#   remediation: "Add aws_s3_bucket_server_side_encryption_configuration with sse_algorithm aws:kms and a kms_master_key_id that references an aws_kms_key."
 package compliance.soc2.s3_encryption
 
 import rego.v1

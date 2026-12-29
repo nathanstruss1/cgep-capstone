@@ -1,6 +1,6 @@
 # Control mapping: SOC 2 to code
 
-Primary framework: SOC 2 Trust Services Criteria (2017). The same mapping is machine-readable in [`oscal/component-definition.json`](oscal/component-definition.json). `scripts/check_traceability.py` fails the build if a policy, the OSCAL and the catalog stop agreeing.
+Primary framework: SOC 2 Trust Services Criteria (2017). The same mapping is machine-readable in [`oscal/components/acme-health-intake.json`](oscal/components/acme-health-intake.json). `scripts/check_traceability.py` fails the build if a policy, the OSCAL and the catalog stop agreeing.
 
 The NIST SP 800-53 column is a cross-reference, not a second claim.
 
@@ -37,4 +37,4 @@ The NIST SP 800-53 column is a cross-reference, not a second claim.
 | Does the gate catch each gap? | `make test-gaps` |
 | Does each policy behave as described? | `make test-policies` |
 | Does every control trace to code? | `make oscal-check` |
-| Is a stored evidence bundle genuine? | `scripts/verify_evidence.sh BUCKET PREFIX OWNER/REPO` |
+| Is a stored evidence bundle genuine? | `scripts/verify_evidence.sh BUCKET PREFIX nathanstruss1/cgep-capstone` |

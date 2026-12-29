@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build oscal/catalog.json and oscal/component-definition.json.
+"""Build the OSCAL catalog, profile and component definition.
 
     build_oscal.py          write the files
     build_oscal.py --check  fail if the committed files are out of date
@@ -20,6 +20,7 @@ VERSION = "1.0.0"
 OSCAL_VERSION = "1.1.3"
 LAST_MODIFIED = "2026-12-29T00:00:00+00:00"
 NS = "https://github.com/GRCEngClub/cgep-app-starter/ns"
+CATALOG_URL = "https://raw.githubusercontent.com/nathanstruss1/cgep-capstone/main/oscal/catalogs/soc2-tsc-2017.json"
 SEED = uuid.UUID("6f1f3b1e-6d0f-4b7e-9f57-3a1f0c6b2d10")
 
 # id -> (title, summary in our words, related NIST SP 800-53 Rev. 5 controls)
@@ -112,18 +113,32 @@ def build_catalog():
     }}
 
 
+def build_profile():
+    return {"profile": {
+        "uuid": uid("profile"),
+        "metadata": metadata("SOC 2 criteria claimed by the patient intake system"),
+        "imports": [{"href": CATALOG_URL, "include-controls": [{"with-ids": sorted({*WORKLOAD, *PIPELINE})}]}],
+        "merge": {"as-is": True},
+    }}
+
+
 def requirements(component, controls, evidence):
     items = []
+    # Direct link to the signed object, plus its hash and lock in back-matter.
+    proof = []
+    for e in evidence:
+        proof.append({"href": e["uri"], "rel": "evidence", "text": "Signed evidence bundle in the Object Lock vault"})
+        proof.append({"href": f"#{uid('evidence', e['sha256'])}", "rel": "evidence-details"})
     for cid, (status, description, gaps, policies, resources) in controls.items():
-        links = [{"href": f"../policies/soc2/{p}.rego", "rel": "policy"} for p in policies]
-        links += [{"href": f"#{uid('evidence', e['sha256'])}", "rel": "evidence"} for e in evidence]
+        links = [{"href": f"../../policies/soc2/{p}.rego", "rel": "policy"} for p in policies]
+        links += proof
         item = {
             "uuid": uid(component, cid),
             "control-id": cid,
             "description": description,
             "props": [prop("implementation-status", status)]
             + [prop("closes-gap", g) for g in gaps]
-            + [prop("implemented-by", r) for r in resources],
+            + [prop("terraform-resource" if r.startswith("aws_") else "implemented-by", r) for r in resources],
         }
         if links:
             item["links"] = links
@@ -140,7 +155,7 @@ def build_component(evidence):
             "description": description,
             "control-implementations": [{
                 "uuid": uid("implementation", key),
-                "source": "catalog.json",
+                "source": CATALOG_URL,
                 "description": "SOC 2 Trust Services Criteria (2017), Security and Availability categories.",
                 "implemented-requirements": requirements(key, controls, evidence),
             }],
@@ -171,13 +186,18 @@ def main():
     evidence_file = OSCAL / "evidence.json"
     evidence = json.loads(evidence_file.read_text()) if evidence_file.exists() else []
     stale = []
-    for name, content in (("catalog.json", build_catalog()), ("component-definition.json", build_component(evidence))):
+    for name, content in (
+        ("catalogs/soc2-tsc-2017.json", build_catalog()),
+        ("profiles/soc2-intake.json", build_profile()),
+        ("components/acme-health-intake.json", build_component(evidence)),
+    ):
         text = json.dumps(content, indent=2) + "\n"
         path = OSCAL / name
         if "--check" in sys.argv:
             if not path.exists() or path.read_text() != text:
                 stale.append(name)
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
             print("wrote", path.relative_to(ROOT))
     if stale:

@@ -9,6 +9,7 @@
 #   controls: ["CC6.7"]
 #   gaps: ["GAP-03"]
 #   severity: high
+#   remediation: "Attach a bucket policy, written as aws_iam_policy_document, that denies s3:* to everyone when aws:SecureTransport is false."
 package compliance.soc2.s3_tls_only
 
 import rego.v1

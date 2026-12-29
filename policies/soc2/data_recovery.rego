@@ -6,6 +6,7 @@
 #   controls: ["A1.2"]
 #   gaps: ["GAP-04"]
 #   severity: high
+#   remediation: "Add aws_s3_bucket_versioning with status Enabled, and point_in_time_recovery on tables."
 package compliance.soc2.data_recovery
 
 import rego.v1

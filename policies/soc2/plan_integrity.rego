@@ -9,6 +9,7 @@
 #   controls: ["CC8.1"]
 #   gaps: []
 #   severity: critical
+#   remediation: "Run the gate on the output of terraform show -json, and define resources in the root module."
 package compliance.soc2.plan_integrity
 
 import rego.v1

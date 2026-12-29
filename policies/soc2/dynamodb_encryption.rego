@@ -6,6 +6,7 @@
 #   controls: ["CC6.1"]
 #   gaps: ["GAP-02"]
 #   severity: high
+#   remediation: "Add a server_side_encryption block whose kms_key_arn references an aws_kms_key with enable_key_rotation = true."
 package compliance.soc2.dynamodb_encryption
 
 import rego.v1

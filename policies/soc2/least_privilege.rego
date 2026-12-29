@@ -11,6 +11,7 @@
 #   controls: ["CC6.3"]
 #   gaps: ["GAP-07"]
 #   severity: critical
+#   remediation: "List the exact actions and ARNs the workload uses in an aws_iam_policy_document. Remove wildcards."
 package compliance.soc2.least_privilege
 
 import rego.v1

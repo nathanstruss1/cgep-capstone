@@ -24,7 +24,7 @@ merge to main ─> Static checks ──> Plan ──> Policy Check ──> Apply
 | Terraform baseline: KMS keys, evidence vault, CloudTrail, network boundary, alarms | `terraform/baseline_*.tf` |
 | Policy suite: 10 Rego policies with unit tests | `policies/soc2/` |
 | Pipeline and daily drift check | `.github/workflows/` |
-| OSCAL catalog and component definition | `oscal/` |
+| OSCAL catalog, profile and component | `oscal/` |
 | Remote state and GitHub's AWS roles, no stored keys | `bootstrap/` |
 
 ## Check it without an AWS account
@@ -49,10 +49,10 @@ You need a sandbox AWS account, plus the AWS CLI, GitHub CLI and `jq`.
 
 ```bash
 # 1. Create remote state and the GitHub roles. Shows a plan and asks first.
-AWS_PROFILE=my-sandbox scripts/setup.sh OWNER/REPO
+AWS_PROFILE=my-sandbox scripts/setup.sh nathanstruss1/cgep-capstone
 
 # 2. Commit on a branch and open a pull request against your own fork.
-gh repo set-default OWNER/REPO
+gh repo set-default nathanstruss1/cgep-capstone
 git switch -c capstone && git add -A && git commit -m "Add SOC 2 controls"
 git push -u origin capstone
 gh pr create --base main --fill
@@ -61,16 +61,16 @@ gh pr create --base main --fill
 make test AWS_PROFILE=my-sandbox
 ```
 
-After the first pull request has run, `scripts/protect_main.sh OWNER/REPO` makes a passing gate a requirement for merging.
+After the first pull request has run, `scripts/protect_main.sh nathanstruss1/cgep-capstone` makes a passing gate a requirement for merging.
 
 Optional repository settings: secret `ALERT_EMAIL` (receives alarms) and variable `LAMBDA_RESERVED_CONCURRENCY` (default 10).
 
 ## Verify the evidence
 
-Each merge prints an evidence prefix in the run summary. This checks the signature, recomputes every hash and confirms the retention lock:
+Each merge prints an evidence prefix in the run summary. This checks the signature, recomputes every hash and confirms the retention lock. It ends with `CHAIN INTACT`:
 
 ```bash
-scripts/verify_evidence.sh BUCKET PREFIX OWNER/REPO
+scripts/verify_evidence.sh BUCKET PREFIX nathanstruss1/cgep-capstone
 ```
 
 Add `--link` to record that bundle in the OSCAL component.

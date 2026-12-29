@@ -50,6 +50,8 @@ if until <= datetime.datetime.now(datetime.timezone.utc):
     sys.exit("Retention has expired")
 EOF
 
+echo "CHAIN INTACT"
+
 if [[ "$link" == "--link" ]]; then
   jq -n --arg uri "s3://$bucket/$prefix/evidence.tar.gz" --arg version "$version" \
     --arg sha "$digest" --arg until "$until" \
