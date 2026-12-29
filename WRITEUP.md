@@ -8,7 +8,7 @@
 - **It fits the evidence model.** Type II asks whether controls worked over a period, not whether they existed on one day. A pipeline that leaves signed evidence at every release produces that record as a by-product.
 - **It covers availability.** Criterion A1.2 gives versioning and recovery a natural home.
 
-> **YOUR CALL:** replace this note with one or two sentences on why SOC 2 matters to you or your work.
+SOC 2 is also the framework I know best, because most of my work involves enterprise requirements. That helped me judge what each criterion is really asking for, not just which setting satisfies it. I also chose it because moving from manual controls to automated ones is critical to where I want to take my GRC career, and this project let me practice that on a framework I already use.
 
 The cost is that SOC 2 criteria are broad. CC6.1 does not say "use a customer-managed key", so I had to argue for each interpretation, and an auditor could ask for more. AICPA also publishes no OSCAL catalog. I wrote a small one covering the eight criteria in scope, in plain summaries, with NIST SP 800-53 cross-references. The OSCAL component cites that catalog.
 
