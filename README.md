@@ -1,80 +1,84 @@
-# cgep-app-starter
+# Acme Health patient intake: SOC 2 capstone (CGE-P)
 
-> Patient Intake API for "Acme Health". The deliberately-flawed workload your **CGE-P capstone** wraps with GRC controls.
+This is a governed fork of [cgep-app-starter](https://github.com/GRCEngClub/cgep-app-starter), a patient intake API that ships with eight deliberate compliance gaps. This repository closes seven of them in code, closes most of the eighth, and stops all eight from coming back.
 
-## What this is
+**Primary framework:** SOC 2 Trust Services Criteria (2017), Security and Availability.
 
-A minimal AWS workload: VPC, Lambda, API Gateway, DynamoDB, S3. It ingests patient intake submissions over HTTPS. Think of it as a system you have just inherited from an engineering team and been asked to make audit-defensible.
+| Read this | For |
+|---|---|
+| [COMPLIANCE.md](COMPLIANCE.md) | Each SOC 2 criterion, the code that meets it, and before/after for every gap |
+| [WRITEUP.md](WRITEUP.md) | Design decisions, trade-offs and open gaps |
+| [GAPS.md](GAPS.md), [WORKLOAD.md](WORKLOAD.md), [FRAMEWORKS.md](FRAMEWORKS.md) | The original brief |
 
-This repository ships **non-compliant on purpose**. Your job in the capstone is not to rewrite this app. Your job is to wrap it with the four CGE-P layers (Terraform GRC baseline, Rego policies, GitHub Actions evidence pipeline, OSCAL component) so the same workload becomes audit-defensible against HIPAA, SOC 2, and CMMC L2.
+## How it works
 
-## The deploy gate
+```
+pull request ──> Static checks ──> Plan ──> Policy Check ──> merge allowed
+merge to main ─> Static checks ──> Plan ──> Policy Check ──> Apply ──> Sign ──> Upload
+                                                 │                              │
+                                       any finding stops here        write-once evidence vault
+```
 
-If you cannot deploy this starter, you cannot pass the capstone. Real GRC engineers inherit working systems. Step zero is making the system run.
+| Layer | Where |
+|---|---|
+| Terraform baseline: KMS keys, evidence vault, CloudTrail, network boundary, alarms | `terraform/baseline_*.tf` |
+| Policy suite: 10 Rego policies with unit tests | `policies/soc2/` |
+| Pipeline and daily drift check | `.github/workflows/` |
+| OSCAL catalog and component definition | `oscal/` |
+| Remote state and GitHub's AWS roles, no stored keys | `bootstrap/` |
+
+## Check it without an AWS account
+
+You need Terraform 1.10+, OPA, Conftest, TFLint and Python 3.12.
 
 ```bash
-git clone https://github.com/GRCEngClub/cgep-app-starter
-cd cgep-app-starter
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r tests/requirements.txt
 
-# Confirm you're authenticated to the right account:
-make creds AWS_PROFILE=<your-sandbox-profile>
-
-make deploy AWS_PROFILE=<your-sandbox-profile>
-make test    AWS_PROFILE=<your-sandbox-profile>
+make lint            # format, validate, tflint
+make test-policies   # policy unit tests
+make oscal-check     # control chain, then OSCAL validation
+make test-gaps       # puts each starter gap back and proves the gate blocks it
 ```
 
-> **AWS SSO note:** if your profile is SSO-based, Terraform's AWS provider can fail to read it directly with `failed to find SSO session section`. The Makefile's `eval $(aws configure export-credentials)` pattern handles this. If you're running `terraform` commands by hand, do the same export first.
+`make test-gaps` runs Terraform against a local mock of AWS. It is the quickest way to see the gate fail closed.
 
-Expected output of `make test`:
+## Deploy it
 
-```json
-{
-    "submission_id": "f1e3...",
-    "status": "received"
-}
+You need a sandbox AWS account, plus the AWS CLI, GitHub CLI and `jq`.
+
+```bash
+# 1. Create remote state and the GitHub roles. Shows a plan and asks first.
+AWS_PROFILE=my-sandbox scripts/setup.sh OWNER/REPO
+
+# 2. Commit on a branch and open a pull request against your own fork.
+gh repo set-default OWNER/REPO
+git switch -c capstone && git add -A && git commit -m "Add SOC 2 controls"
+git push -u origin capstone
+gh pr create --base main --fill
+
+# 3. Merge when the gate is green. The merge deploys.
+make test AWS_PROFILE=my-sandbox
 ```
 
-When you're done exploring: `make destroy`.
+After the first pull request has run, `scripts/protect_main.sh OWNER/REPO` makes a passing gate a requirement for merging.
 
-## What you build on top
+Optional repository settings: secret `ALERT_EMAIL` (receives alarms) and variable `LAMBDA_RESERVED_CONCURRENCY` (default 10).
 
-Fork the repo into your own `cgep-capstone` and add:
+## Verify the evidence
 
-1. **Layer 1 — GRC baseline (Terraform).** KMS keys, an S3 evidence vault with Object Lock, a CloudTrail trail. Bring this starter's data stores under your CMK.
-2. **Layer 2 — OPA policy suite (Rego).** Five or more policies that catch the named gaps in [GAPS.md](GAPS.md). Each policy maps to at least one control from the framework you choose.
-3. **Layer 3 — GitHub Actions pipeline.** Plan → Conftest gate → apply → Cosign sign → upload to vault.
-4. **Layer 4 — OSCAL component.** A `component-definition.json` describing how your governed system implements its controls.
+Each merge prints an evidence prefix in the run summary. This checks the signature, recomputes every hash and confirms the retention lock:
 
-Full brief: `docs/labs/07_01_capstone_brief.md` in the course content repo.
-
-## Framework mapping is required
-
-Your capstone must declare a primary framework: **HIPAA Security Rule**, **SOC 2 Trust Services Criteria**, or **CMMC Level 2**. Every policy carries at least one control ID from your chosen framework. Your OSCAL component's `control-implementations` reference your framework's catalog.
-
-A starter mapping is in [FRAMEWORKS.md](FRAMEWORKS.md). It is not the only valid mapping. You're expected to defend yours.
-
-## Cost
-
-Roughly $0 if destroyed within an hour. Lambda + API Gateway + DynamoDB + S3 are all pay-per-use, and an empty deployment generates no traffic. CloudTrail (which you add) costs cents.
-
-## Layout
-
+```bash
+scripts/verify_evidence.sh BUCKET PREFIX OWNER/REPO
 ```
-cgep-app-starter/
-├── README.md            # this file
-├── WORKLOAD.md          # what the API does
-├── GAPS.md              # the named flaws your policies must catch
-├── FRAMEWORKS.md        # HIPAA / SOC 2 / CMMC mapping primer
-├── Makefile             # make deploy | test | destroy
-├── terraform/
-│   ├── main.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   └── lambda/handler.py
-└── test/
-    └── intake.sh
-```
+
+Add `--link` to record that bundle in the OSCAL component.
+
+## Tear down
+
+`make destroy` removes the workload and also deletes the locked evidence, so keep it running until grading is finished. Lambda network interfaces can take a while to release.
 
 ## License
 
-MIT. Fork freely. Submissions remain learners' own work.
+MIT, as in the original starter.

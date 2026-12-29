@@ -24,3 +24,16 @@ output "vpc_id" {
 output "private_subnet_ids" {
   value = aws_subnet.private[*].id
 }
+
+output "evidence_bucket" {
+  value       = aws_s3_bucket.evidence.id
+  description = "Object Lock vault the pipeline uploads signed evidence to."
+}
+
+output "trail_arn" {
+  value = aws_cloudtrail.main.arn
+}
+
+output "alerts_topic_arn" {
+  value = aws_sns_topic.alerts.arn
+}

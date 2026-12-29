@@ -1,0 +1,4 @@
+# Changes to the gate itself need the owner's review.
+/policies/           @nathanstruss1
+/.github/workflows/  @nathanstruss1
+/bootstrap/          @nathanstruss1

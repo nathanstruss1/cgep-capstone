@@ -1,0 +1,222 @@
+{
+  "catalog": {
+    "uuid": "e839fcf3-3b59-53a9-92d7-d6ada4f97a01",
+    "metadata": {
+      "title": "SOC 2 Trust Services Criteria (2017): criteria in scope for patient intake",
+      "last-modified": "2026-12-29T00:00:00+00:00",
+      "version": "1.0.0",
+      "oscal-version": "1.1.3",
+      "remarks": "Working catalog. Titles and statements are our own summaries. The authoritative text is AICPA TSP Section 100."
+    },
+    "groups": [
+      {
+        "id": "common-criteria",
+        "title": "Common Criteria (Security)",
+        "controls": [
+          {
+            "id": "cc6.1",
+            "title": "Logical access protection",
+            "props": [
+              {
+                "name": "label",
+                "value": "CC6.1"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "sc-12"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "sc-28"
+              }
+            ],
+            "parts": [
+              {
+                "id": "cc6.1_smt",
+                "name": "statement",
+                "prose": "Protect information assets with logical access controls, including encryption and key custody."
+              }
+            ]
+          },
+          {
+            "id": "cc6.3",
+            "title": "Least-privilege authorization",
+            "props": [
+              {
+                "name": "label",
+                "value": "CC6.3"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "ac-6"
+              }
+            ],
+            "parts": [
+              {
+                "id": "cc6.3_smt",
+                "name": "statement",
+                "prose": "Grant access by role, limited to what each role needs."
+              }
+            ]
+          },
+          {
+            "id": "cc6.6",
+            "title": "Boundary protection",
+            "props": [
+              {
+                "name": "label",
+                "value": "CC6.6"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "sc-7"
+              }
+            ],
+            "parts": [
+              {
+                "id": "cc6.6_smt",
+                "name": "statement",
+                "prose": "Guard system boundaries against access from outside."
+              }
+            ]
+          },
+          {
+            "id": "cc6.7",
+            "title": "Protection in transit",
+            "props": [
+              {
+                "name": "label",
+                "value": "CC6.7"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "sc-8"
+              }
+            ],
+            "parts": [
+              {
+                "id": "cc6.7_smt",
+                "name": "statement",
+                "prose": "Restrict and protect information while it moves."
+              }
+            ]
+          },
+          {
+            "id": "cc7.1",
+            "title": "Configuration change detection",
+            "props": [
+              {
+                "name": "label",
+                "value": "CC7.1"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "cm-6"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "si-7"
+              }
+            ],
+            "parts": [
+              {
+                "id": "cc7.1_smt",
+                "name": "statement",
+                "prose": "Detect configuration changes that introduce weaknesses."
+              }
+            ]
+          },
+          {
+            "id": "cc7.2",
+            "title": "Monitoring for anomalies",
+            "props": [
+              {
+                "name": "label",
+                "value": "CC7.2"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "au-2"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "au-9"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "si-4"
+              }
+            ],
+            "parts": [
+              {
+                "id": "cc7.2_smt",
+                "name": "statement",
+                "prose": "Watch system components for signs of attack, failure or error."
+              }
+            ]
+          },
+          {
+            "id": "cc8.1",
+            "title": "Change management",
+            "props": [
+              {
+                "name": "label",
+                "value": "CC8.1"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "cm-3"
+              }
+            ],
+            "parts": [
+              {
+                "id": "cc8.1_smt",
+                "name": "statement",
+                "prose": "Authorise, test, approve and record changes before release."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "availability",
+        "title": "Availability",
+        "controls": [
+          {
+            "id": "a1.2",
+            "title": "Backup and recovery",
+            "props": [
+              {
+                "name": "label",
+                "value": "A1.2"
+              },
+              {
+                "name": "nist-sp-800-53-r5",
+                "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
+                "value": "cp-9"
+              }
+            ],
+            "parts": [
+              {
+                "id": "a1.2_smt",
+                "name": "statement",
+                "prose": "Maintain backup and recovery capability that meets availability goals."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

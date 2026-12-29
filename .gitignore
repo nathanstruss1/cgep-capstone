@@ -1,17 +1,22 @@
 # Terraform
 .terraform/
-.terraform.lock.hcl
 *.tfstate
 *.tfstate.*
 *.tfvars
-!terraform.tfvars.example
-tfplan
 *.tfplan
+tfplan
+plan.json
+plan.txt
+regression.json
 crash.log
+backend.hcl
 
 # Lambda build
 terraform/lambda/handler.zip
 
 # Local
-evidence/
+/evidence/
+__pycache__/
+*.pem
+.env
 .DS_Store
