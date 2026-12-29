@@ -67,9 +67,11 @@ The trade-off is that any new dependency, such as an email service, will fail un
 
 The evidence vault is write-once for 90 days. Object Lock has two modes. In compliance mode nobody can shorten the lock, including the account's root user. In governance mode someone with a specific permission can.
 
-I used governance mode because this is a sandbox that has to be torn down. The pipeline's own roles are explicitly denied the bypass permission, so the system that writes evidence cannot remove it. In production I would switch to compliance mode with at least a year of retention, to cover a full Type II period. Both are variables.
+I used governance mode with 90 days because this is a sandbox that has to be torn down. The pipeline's own roles are denied the bypass permission, so the system that writes evidence cannot remove it.
 
-> **YOUR CALL:** confirm you agree with this choice, or change the variables, then delete this note.
+That would not be enough for a real audit. SOC 2 Type II periods usually run from 90 days to a year, and evidence from the first day must last until testing is finished. In production I would use compliance mode, which nobody can override, for about 18 months. I would lock the CloudTrail logs the same way, which this build does not do.
+
+The goal is to meet two needs that pull against each other: nobody can delete evidence to influence an audit, and regulated data can still be deleted when it should be. Keeping them separate makes both possible. Evidence bundles hold configuration and test results, not patient records. Patient data would follow its own retention schedule covering old versions, backups and legal holds, with a locked record that each deletion took place.
 
 ### Two pipeline roles
 
