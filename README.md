@@ -4,6 +4,8 @@ This is a governed fork of [cgep-app-starter](https://github.com/GRCEngClub/cgep
 
 **Primary framework:** SOC 2 Trust Services Criteria (2017), Security and Availability.
 
+> **Status:** graded and passed on 30 December 2026. The live AWS environment was shut down the same day, and the pipeline is turned off. The evidence links in `oscal/` point to storage that no longer exists; I keep private copies of the signed bundles. The code still deploys to a new account with the steps below, and the checks that need no AWS account still run.
+
 | Read this | For |
 |---|---|
 | [COMPLIANCE.md](COMPLIANCE.md) | Each SOC 2 criterion, the code that meets it, and before/after for every gap |
@@ -81,4 +83,4 @@ Add `--link` to record that bundle in the OSCAL component.
 
 ## License
 
-MIT, as in the original starter.
+[MIT](LICENSE), as stated in the original starter.
