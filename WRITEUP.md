@@ -118,9 +118,9 @@ One limit: keyless signing records the repository name and workflow in a public 
 
 ## Trade-offs and what I would do with another sprint
 
-In order: authenticate the API, put a firewall in front of it, test a restore, and add a permissions boundary. The first two reduce the most risk to patients. The last two turn "partial" into something I could defend to an auditor.
+I would authenticate the API first, because anyone with the URL can submit a form today. That is the most direct risk to patients. I would test a restore second, because it is quick to do and an untested backup is hard to defend in a SOC 2 audit. The firewall comes third because it changes the architecture, followed by a permissions boundary that limits what the pipeline's roles can do.
 
-> **YOUR CALL:** change this order if you would prioritise differently, and add one thing you learned during your own deployment. Then delete this note.
+The main thing I learned is how different automated evidence feels from manual evidence. In my enterprise work, evidence is often gathered after the fact. Here each release produced its own signed evidence, and I could verify the signature, hashes and retention lock with one command. That changed how I think about audit readiness: it can be a by-product of releasing, not a separate project.
 
 ## What I did not get to
 
