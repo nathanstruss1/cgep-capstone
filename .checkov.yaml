@@ -1,0 +1,5 @@
+# Accepted findings are skipped next to the resource, each with a reason.
+directory: [.]
+framework: [terraform, github_actions, secrets]
+compact: true
+quiet: true
