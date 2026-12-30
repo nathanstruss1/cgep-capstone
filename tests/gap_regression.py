@@ -140,7 +140,8 @@ def main():
             print(f"{'PASS' if not findings else 'FAIL'}  governed stack has no findings")
             for finding in findings:
                 print("      ", finding["msg"])
-            failed += bool(findings)
+            if findings:
+                sys.exit("The stack already breaks a policy, so the gap tests were not run.")
 
             for name, (gap, filename, edit) in CASES.items():
                 path = work / filename

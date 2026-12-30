@@ -68,6 +68,15 @@
                   {
                     "href": "../../policies/soc2/dynamodb_encryption.rego",
                     "rel": "policy"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
                   }
                 ]
               },
@@ -96,6 +105,15 @@
                   {
                     "href": "../../policies/soc2/least_privilege.rego",
                     "rel": "policy"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
                   }
                 ]
               },
@@ -139,6 +157,15 @@
                   {
                     "href": "../../policies/soc2/network_boundary.rego",
                     "rel": "policy"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
                   }
                 ]
               },
@@ -167,6 +194,15 @@
                   {
                     "href": "../../policies/soc2/s3_tls_only.rego",
                     "rel": "policy"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
                   }
                 ]
               },
@@ -223,6 +259,15 @@
                   {
                     "href": "../../policies/soc2/audit_evidence.rego",
                     "rel": "policy"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
                   }
                 ]
               },
@@ -256,6 +301,15 @@
                   {
                     "href": "../../policies/soc2/data_recovery.rego",
                     "rel": "policy"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
                   }
                 ]
               }
@@ -294,6 +348,15 @@
                   {
                     "href": "../../policies/soc2/plan_integrity.rego",
                     "rel": "policy"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
                   }
                 ]
               },
@@ -312,12 +375,44 @@
                     "ns": "https://github.com/GRCEngClub/cgep-app-starter/ns",
                     "value": ".github/workflows/drift.yml"
                   }
+                ],
+                "links": [
+                  {
+                    "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+                    "rel": "evidence",
+                    "text": "Signed evidence bundle in the Object Lock vault"
+                  },
+                  {
+                    "href": "#603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+                    "rel": "evidence-details"
+                  }
                 ]
               }
             ]
           }
         ]
       }
-    ]
+    ],
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "603b84c2-4e8f-58a6-a2cf-3802467c8d7a",
+          "title": "Signed evidence bundle for commit 7ea9b6fc1495",
+          "description": "Collected 2026-12-30T14:41:55Z by https://github.com/nathanstruss1/cgep-capstone/actions/runs/52771247315. Object version WPQDkijf8hk.oKe48Myx2ocYqzXrL.37, locked until 2027-03-30T14:42:03.398000+00:00.",
+          "rlinks": [
+            {
+              "href": "s3://acme-health-intake-evidence-b297a2b1/runs/2026/12/30/52771247315-1/evidence.tar.gz",
+              "media-type": "application/gzip",
+              "hashes": [
+                {
+                  "algorithm": "SHA-256",
+                  "value": "6e272a67508d94a91b0730cc603ad1d00924d63f2f94c624ed5d198c66e65259"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

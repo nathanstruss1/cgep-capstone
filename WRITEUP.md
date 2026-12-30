@@ -104,7 +104,7 @@ One run, end to end:
 3. After the merge, Plan and Policy Check run again on `main`. Apply uses that same plan.
 4. Sign bundles the results and signs them. Upload stores them in the vault and confirms the lock.
 
-> **YOUR CALL:** replace this note with "The run to verify is", then the run link and evidence prefix from your merge.
+The run to verify is [52771247315](https://github.com/nathanstruss1/cgep-capstone/actions/runs/52771247315), the first deployment to `main`. Its evidence is stored under `runs/2026/12/30/52771247315-1`, and the OSCAL component links to it.
 
 Each release produces a bundle containing the plan, policy results, unit test results, the policies themselves, the OSCAL files and details of the run. Three independent checks protect it:
 

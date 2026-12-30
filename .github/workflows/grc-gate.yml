@@ -59,6 +59,9 @@ jobs:
   gate:
     name: GRC gate
     needs: static
+    # A pull request always gets a policy verdict, even when a static check
+    # fails. Nothing is deployed from main unless the static checks passed.
+    if: ${{ !cancelled() && (github.event_name == 'pull_request' || needs.static.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
